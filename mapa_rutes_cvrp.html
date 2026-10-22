@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_53947df0bdcc38db8746e33ced6da1ae {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_53947df0bdcc38db8746e33ced6da1ae" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_53947df0bdcc38db8746e33ced6da1ae = L.map(
+                "map_53947df0bdcc38db8746e33ced6da1ae",
+                {
+                    center: [41.537714, 2.13561],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b23658ec6ff85552ec9439d622384a53 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b23658ec6ff85552ec9439d622384a53.addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            var marker_4a31d88da49382160329d8857309a164 = L.marker(
+                [41.537714, 2.13561],
+                {
+}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            var icon_e74439e7996898e663ee9294d8bc2d98 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_4a31d88da49382160329d8857309a164.bindTooltip(
+                `<div>
+                     MAGATZEM CENTRAL (Can Roqueta, Sabadell)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4a31d88da49382160329d8857309a164.setIcon(icon_e74439e7996898e663ee9294d8bc2d98);
+            
+    
+            var poly_line_7dc04b22d3bb3d4b1b75d5f1c19e9aa3 = L.polyline(
+                [[41.537714, 2.13561], [41.560471, 2.028096], [41.571967, 2.001857], [41.57096, 2.001999], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#e6194b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e6194b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_7dc04b22d3bb3d4b1b75d5f1c19e9aa3.bindTooltip(
+                `<div>
+                     Vehicle 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d721ee4d4c6d46139e942f2578d6c2dc = L.circleMarker(
+                [41.560471, 2.028096],
+                {"bubblingMouseEvents": true, "color": "#e6194b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e6194b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_d721ee4d4c6d46139e942f2578d6c2dc.bindTooltip(
+                `<div>
+                     Caprabo Av Barcelona (vehicle 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d1fa3cfa7e50039be86a26bae328d84 = L.circleMarker(
+                [41.571967, 2.001857],
+                {"bubblingMouseEvents": true, "color": "#e6194b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e6194b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_1d1fa3cfa7e50039be86a26bae328d84.bindTooltip(
+                `<div>
+                     Caprabo Francisco Vitoria (vehicle 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6031e57f92156040797dca22ca5d8750 = L.circleMarker(
+                [41.57096, 2.001999],
+                {"bubblingMouseEvents": true, "color": "#e6194b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e6194b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_6031e57f92156040797dca22ca5d8750.bindTooltip(
+                `<div>
+                     Caprabo Hispanitat (vehicle 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1c2d0b7a2174c5a7f7871f2fb8b63a3f = L.polyline(
+                [[41.537714, 2.13561], [41.493525, 2.037287], [41.542007, 2.093243], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#3cb44b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3cb44b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_1c2d0b7a2174c5a7f7871f2fb8b63a3f.bindTooltip(
+                `<div>
+                     Vehicle 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_786b106173e44d96118e86f4fe6738f8 = L.circleMarker(
+                [41.493525, 2.037287],
+                {"bubblingMouseEvents": true, "color": "#3cb44b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3cb44b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_786b106173e44d96118e86f4fe6738f8.bindTooltip(
+                `<div>
+                     Mercadona Calderón de la Barca (vehicle 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b100d6a6e1f69993105a94425c6e7d6 = L.circleMarker(
+                [41.542007, 2.093243],
+                {"bubblingMouseEvents": true, "color": "#3cb44b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3cb44b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_0b100d6a6e1f69993105a94425c6e7d6.bindTooltip(
+                `<div>
+                     Lidl Can Feu (vehicle 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6bc94633fcb31def296aa57e2c8d5b1c = L.polyline(
+                [[41.537714, 2.13561], [41.556516, 2.081489], [41.545968, 2.097673], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#4363d8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#4363d8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_6bc94633fcb31def296aa57e2c8d5b1c.bindTooltip(
+                `<div>
+                     Vehicle 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92863e15cea9bd1444893c94b62ceda6 = L.circleMarker(
+                [41.556516, 2.081489],
+                {"bubblingMouseEvents": true, "color": "#4363d8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4363d8", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_92863e15cea9bd1444893c94b62ceda6.bindTooltip(
+                `<div>
+                     Mercadona Ronda Europa (vehicle 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d69288a42958ab098d287043391f600b = L.circleMarker(
+                [41.545968, 2.097673],
+                {"bubblingMouseEvents": true, "color": "#4363d8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4363d8", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_d69288a42958ab098d287043391f600b.bindTooltip(
+                `<div>
+                     Esclat Margenat (vehicle 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_887dcb4fce633ccb67991c4085e6fd1f = L.polyline(
+                [[41.537714, 2.13561], [41.54283, 2.116105], [41.536589, 2.111913], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#f58231", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f58231", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_887dcb4fce633ccb67991c4085e6fd1f.bindTooltip(
+                `<div>
+                     Vehicle 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c95b15f77c5b0c2cf5410b2086ca4879 = L.circleMarker(
+                [41.54283, 2.116105],
+                {"bubblingMouseEvents": true, "color": "#f58231", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f58231", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_c95b15f77c5b0c2cf5410b2086ca4879.bindTooltip(
+                `<div>
+                     Mercadona Blasco de Garay (vehicle 6)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5eaad4a56d16f6a73ce33259390c9270 = L.circleMarker(
+                [41.536589, 2.111913],
+                {"bubblingMouseEvents": true, "color": "#f58231", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f58231", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_5eaad4a56d16f6a73ce33259390c9270.bindTooltip(
+                `<div>
+                     Bonpreu Brutau (vehicle 6)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c49e9a3650e2228c217ecaf2586a723a = L.polyline(
+                [[41.537714, 2.13561], [41.5575, 2.007137], [41.545449, 2.029117], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#911eb4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#911eb4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_c49e9a3650e2228c217ecaf2586a723a.bindTooltip(
+                `<div>
+                     Vehicle 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_662fe1d84f545df9a35a5e62e76511f5 = L.circleMarker(
+                [41.5575, 2.007137],
+                {"bubblingMouseEvents": true, "color": "#911eb4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#911eb4", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_662fe1d84f545df9a35a5e62e76511f5.bindTooltip(
+                `<div>
+                     Mercadona Rambla Ègara (vehicle 7)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d27bfc72c832eb56cea57db3ac4be1a3 = L.circleMarker(
+                [41.545449, 2.029117],
+                {"bubblingMouseEvents": true, "color": "#911eb4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#911eb4", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_d27bfc72c832eb56cea57db3ac4be1a3.bindTooltip(
+                `<div>
+                     Caprabo Colom (vehicle 7)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ecf01647d46915abaf19283efc621c08 = L.polyline(
+                [[41.537714, 2.13561], [41.555082, 1.999113], [41.557936, 2.021982], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#46f0f0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#46f0f0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_ecf01647d46915abaf19283efc621c08.bindTooltip(
+                `<div>
+                     Vehicle 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc16b9eb22f8e8408f174a6f89428ed9 = L.circleMarker(
+                [41.555082, 1.999113],
+                {"bubblingMouseEvents": true, "color": "#46f0f0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#46f0f0", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_dc16b9eb22f8e8408f174a6f89428ed9.bindTooltip(
+                `<div>
+                     Caprabo Ctra Olesa (vehicle 8)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad24a63ad25faa3fe67f2d01d551c4e7 = L.circleMarker(
+                [41.557936, 2.021982],
+                {"bubblingMouseEvents": true, "color": "#46f0f0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#46f0f0", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_ad24a63ad25faa3fe67f2d01d551c4e7.bindTooltip(
+                `<div>
+                     Mercadona Ctra Montcada (vehicle 8)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_418003d6336a1750e385508b979ea6b7 = L.polyline(
+                [[41.537714, 2.13561], [41.548896, 2.107749], [41.570736, 2.082045], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#f032e6", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#f032e6", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_418003d6336a1750e385508b979ea6b7.bindTooltip(
+                `<div>
+                     Vehicle 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5642c27d8135ab2cc7c315f4080d48cc = L.circleMarker(
+                [41.548896, 2.107749],
+                {"bubblingMouseEvents": true, "color": "#f032e6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f032e6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_5642c27d8135ab2cc7c315f4080d48cc.bindTooltip(
+                `<div>
+                     Condis Les Valls (vehicle 9)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a691307ed112867178ac061d2b17a04 = L.circleMarker(
+                [41.570736, 2.082045],
+                {"bubblingMouseEvents": true, "color": "#f032e6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f032e6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_5a691307ed112867178ac061d2b17a04.bindTooltip(
+                `<div>
+                     Mercadona Àger (vehicle 9)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_83dc6af27686a4e39776694dcb0aad4e = L.polyline(
+                [[41.537714, 2.13561], [41.532264, 2.118568], [41.47334, 2.030351], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#bcf60c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#bcf60c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_83dc6af27686a4e39776694dcb0aad4e.bindTooltip(
+                `<div>
+                     Vehicle 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b9e89952326528ed0740a13bfe6973a = L.circleMarker(
+                [41.532264, 2.118568],
+                {"bubblingMouseEvents": true, "color": "#bcf60c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#bcf60c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_7b9e89952326528ed0740a13bfe6973a.bindTooltip(
+                `<div>
+                     Mercadona Rubió i Ors (vehicle 10)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c9e87e4491db78e58eff82b611d4274 = L.circleMarker(
+                [41.47334, 2.030351],
+                {"bubblingMouseEvents": true, "color": "#bcf60c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#bcf60c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_6c9e87e4491db78e58eff82b611d4274.bindTooltip(
+                `<div>
+                     Bonpreu Molins de Rei (vehicle 10)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a2f6f67464b7c55171762336b33a08ea = L.polyline(
+                [[41.537714, 2.13561], [41.563614, 2.019902], [41.573906, 2.008939], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#fabebe", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#fabebe", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_a2f6f67464b7c55171762336b33a08ea.bindTooltip(
+                `<div>
+                     Vehicle 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2df92e5d911c3fb2dee8d476509ecf58 = L.circleMarker(
+                [41.563614, 2.019902],
+                {"bubblingMouseEvents": true, "color": "#fabebe", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fabebe", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_2df92e5d911c3fb2dee8d476509ecf58.bindTooltip(
+                `<div>
+                     Mercadona Av Jacquard (vehicle 11)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de0f82c98522ecc56d5648b52c5bfd55 = L.circleMarker(
+                [41.573906, 2.008939],
+                {"bubblingMouseEvents": true, "color": "#fabebe", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fabebe", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_de0f82c98522ecc56d5648b52c5bfd55.bindTooltip(
+                `<div>
+                     Mercadona Monturiol (vehicle 11)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d22cd3a2f59843973096ff5404e4a361 = L.polyline(
+                [[41.537714, 2.13561], [41.494973, 2.036325], [41.491763, 2.019423], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#008080", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#008080", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_d22cd3a2f59843973096ff5404e4a361.bindTooltip(
+                `<div>
+                     Vehicle 12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5d815cac65865956472bbc317316b78 = L.circleMarker(
+                [41.494973, 2.036325],
+                {"bubblingMouseEvents": true, "color": "#008080", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#008080", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_d5d815cac65865956472bbc317316b78.bindTooltip(
+                `<div>
+                     Mercadona Basses (vehicle 12)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4c178c55abd9a33b1466a7b85be01b1 = L.circleMarker(
+                [41.491763, 2.019423],
+                {"bubblingMouseEvents": true, "color": "#008080", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#008080", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_a4c178c55abd9a33b1466a7b85be01b1.bindTooltip(
+                `<div>
+                     Mercadona Francesc Rovira (vehicle 12)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e19b84f1172349a6263c5f269de0c226 = L.polyline(
+                [[41.537714, 2.13561], [41.575555, 2.035677], [41.539328, 2.102409], [41.537714, 2.13561]],
+                {"bubblingMouseEvents": true, "color": "#9a6324", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9a6324", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3.5}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            poly_line_e19b84f1172349a6263c5f269de0c226.bindTooltip(
+                `<div>
+                     Vehicle 13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58b6502db02b7ee93b693d18a1066425 = L.circleMarker(
+                [41.575555, 2.035677],
+                {"bubblingMouseEvents": true, "color": "#9a6324", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9a6324", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_58b6502db02b7ee93b693d18a1066425.bindTooltip(
+                `<div>
+                     Mercadona Solsona (vehicle 13)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98d61e12697b4a41a38ebbfacb3ad66b = L.circleMarker(
+                [41.539328, 2.102409],
+                {"bubblingMouseEvents": true, "color": "#9a6324", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9a6324", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_53947df0bdcc38db8746e33ced6da1ae);
+        
+    
+            circle_marker_98d61e12697b4a41a38ebbfacb3ad66b.bindTooltip(
+                `<div>
+                     Mercadona Viladomat (vehicle 13)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
