@@ -1,0 +1,50 @@
+vehicle,ordre,botiga,demanda_palets,carrega_acumulada
+1,0,Magatzem Central Vallès Distribució,0,0
+1,1,Mercadona Rubió i Ors,8,8
+1,2,Bonpreu Brutau,11,19
+1,3,Magatzem Central Vallès Distribució,0,19
+2,0,Magatzem Central Vallès Distribució,0,0
+2,1,Mercadona Blasco de Garay,8,8
+2,2,Mercadona Viladomat,9,17
+2,3,Magatzem Central Vallès Distribució,0,17
+3,0,Magatzem Central Vallès Distribució,0,0
+3,1,Condis Les Valls,6,6
+3,2,Esclat Margenat,8,14
+3,3,Caprabo Av Barcelona,5,19
+3,4,Magatzem Central Vallès Distribució,0,19
+4,0,Magatzem Central Vallès Distribució,0,0
+4,1,Lidl Can Feu,10,10
+4,2,Mercadona Av Jacquard,8,18
+4,3,Magatzem Central Vallès Distribució,0,18
+5,0,Magatzem Central Vallès Distribució,0,0
+5,1,Mercadona Ronda Europa,11,11
+5,2,Mercadona Ctra Montcada,9,20
+5,3,Magatzem Central Vallès Distribució,0,20
+6,0,Magatzem Central Vallès Distribució,0,0
+6,1,Mercadona Àger,11,11
+6,2,Caprabo Colom,7,18
+6,3,Magatzem Central Vallès Distribució,0,18
+7,0,Magatzem Central Vallès Distribució,0,0
+7,1,Mercadona Solsona,11,11
+7,2,Caprabo Francisco Vitoria,6,17
+7,3,Magatzem Central Vallès Distribució,0,17
+8,0,Magatzem Central Vallès Distribució,0,0
+8,1,Mercadona Rambla Ègara,11,11
+8,2,Caprabo Hispanitat,6,17
+8,3,Magatzem Central Vallès Distribució,0,17
+9,0,Magatzem Central Vallès Distribució,0,0
+9,1,Caprabo Ctra Olesa,11,11
+9,2,Mercadona Basses,8,19
+9,3,Magatzem Central Vallès Distribució,0,19
+10,0,Magatzem Central Vallès Distribució,0,0
+10,1,Mercadona Calderón de la Barca,10,10
+10,2,Magatzem Central Vallès Distribució,0,10
+11,0,Magatzem Central Vallès Distribució,0,0
+11,1,Bonpreu Molins de Rei,11,11
+11,2,Magatzem Central Vallès Distribució,0,11
+12,0,Magatzem Central Vallès Distribució,0,0
+12,1,Mercadona Francesc Rovira,12,12
+12,2,Magatzem Central Vallès Distribució,0,12
+13,0,Magatzem Central Vallès Distribució,0,0
+13,1,Mercadona Monturiol,12,12
+13,2,Magatzem Central Vallès Distribució,0,12

@@ -12,35 +12,35 @@ vehicle,ordre_parada,botiga,demanda_palets,carrega_acumulada_palets
 3,1,Mercadona Ronda Europa,11,11
 3,2,Esclat Margenat,8,19
 3,3,Magatzem Central Vallès Distribució,0,19
+4,0,Magatzem Central Vallès Distribució,0,0
+4,1,Mercadona Blasco de Garay,8,8
+4,2,Bonpreu Brutau,11,19
+4,3,Magatzem Central Vallès Distribució,0,19
+5,0,Magatzem Central Vallès Distribució,0,0
+5,1,Mercadona Rambla Ègara,11,11
+5,2,Caprabo Colom,7,18
+5,3,Magatzem Central Vallès Distribució,0,18
 6,0,Magatzem Central Vallès Distribució,0,0
-6,1,Mercadona Blasco de Garay,8,8
-6,2,Bonpreu Brutau,11,19
-6,3,Magatzem Central Vallès Distribució,0,19
+6,1,Caprabo Ctra Olesa,11,11
+6,2,Mercadona Ctra Montcada,9,20
+6,3,Magatzem Central Vallès Distribució,0,20
 7,0,Magatzem Central Vallès Distribució,0,0
-7,1,Mercadona Rambla Ègara,11,11
-7,2,Caprabo Colom,7,18
-7,3,Magatzem Central Vallès Distribució,0,18
+7,1,Condis Les Valls,6,6
+7,2,Mercadona Àger,11,17
+7,3,Magatzem Central Vallès Distribució,0,17
 8,0,Magatzem Central Vallès Distribució,0,0
-8,1,Caprabo Ctra Olesa,11,11
-8,2,Mercadona Ctra Montcada,9,20
-8,3,Magatzem Central Vallès Distribució,0,20
+8,1,Mercadona Rubió i Ors,8,8
+8,2,Bonpreu Molins de Rei,11,19
+8,3,Magatzem Central Vallès Distribució,0,19
 9,0,Magatzem Central Vallès Distribució,0,0
-9,1,Condis Les Valls,6,6
-9,2,Mercadona Àger,11,17
-9,3,Magatzem Central Vallès Distribució,0,17
+9,1,Mercadona Av Jacquard,8,8
+9,2,Mercadona Monturiol,12,20
+9,3,Magatzem Central Vallès Distribució,0,20
 10,0,Magatzem Central Vallès Distribució,0,0
-10,1,Mercadona Rubió i Ors,8,8
-10,2,Bonpreu Molins de Rei,11,19
-10,3,Magatzem Central Vallès Distribució,0,19
+10,1,Mercadona Basses,8,8
+10,2,Mercadona Francesc Rovira,12,20
+10,3,Magatzem Central Vallès Distribució,0,20
 11,0,Magatzem Central Vallès Distribució,0,0
-11,1,Mercadona Av Jacquard,8,8
-11,2,Mercadona Monturiol,12,20
+11,1,Mercadona Solsona,11,11
+11,2,Mercadona Viladomat,9,20
 11,3,Magatzem Central Vallès Distribució,0,20
-12,0,Magatzem Central Vallès Distribució,0,0
-12,1,Mercadona Basses,8,8
-12,2,Mercadona Francesc Rovira,12,20
-12,3,Magatzem Central Vallès Distribució,0,20
-13,0,Magatzem Central Vallès Distribució,0,0
-13,1,Mercadona Solsona,11,11
-13,2,Mercadona Viladomat,9,20
-13,3,Magatzem Central Vallès Distribució,0,20
