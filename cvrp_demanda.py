@@ -14,12 +14,11 @@ torna a calcular, amb les mateixes eines de sempre:
 IMPORTANT sobre la flota:
     La flota real es de 14 vehicles, pero aqui es deixa al solver una flota
     de FLOTA_ESCENARIS = 20 per dos motius:
-    1) Amb +20 % de demanda calen com a minim 16 vehicles (ho calcula la
-       funcio vehicles_minims, un model exacte d'empaquetament), aixi que
-       amb 14 no hi ha solucio.
-    2) Amb +10 % calen exactament 14 vehicles, pero amb la flota justa
-       (14 de 14) OR-Tools no troba cap solucio inicial factible; amb mes
-       vehicles disponibles si que en troba una de 14.
+    1) Amb +20 % de demanda, OR-Tools necessita 16 vehicles, aixi que amb
+       una flota de 14 no troba cap solucio.
+    2) Amb +10 % en necessita 14, pero amb la flota justa (14 de 14)
+       OR-Tools no troba cap solucio inicial factible; amb mes vehicles
+       disponibles si que en troba una de 14.
     El solver continua minimitzant primer el nombre de vehicles (cost fix),
     aixi que nomes en fa servir els necessaris. La taula indica si la
     solucio cap dins la flota real de 14.
@@ -33,8 +32,6 @@ Sortida:
 import csv
 import math
 import os
-
-import pulp
 
 from cvrp_solver import carrega_dades, resol, CAPACITAT_VEHICLE, NUM_VEHICLES
 from cvrp_baseline import ruta_vei_mes_proper
@@ -51,31 +48,12 @@ def km_totals(rutes):
     return sum(r["distancia_km"] for r in rutes)
 
 
-def vehicles_minims(demandes_botigues, capacitat=CAPACITAT_VEHICLE):
-    """Nombre minim de vehicles necessaris nomes per CAPACITAT, sense mirar
-    distancies: es el problema d'empaquetament (bin packing) de repartir les
-    botigues en el minim de camions sense passar de 20 palets per camio.
-    Es resol de manera exacta amb PuLP + CBC (son nomes 23 botigues).
-
-    No sempre coincideix amb total / 20 arrodonit a l'alca: si moltes botigues
-    demanen mes de 10 palets, dues d'aquestes no caben juntes en un camio."""
-    q = sorted(demandes_botigues, reverse=True)  # de mes gran a mes petita
-    n = len(q)
-    camions = range(n)  # com a molt, un camio per botiga
-    prob = pulp.LpProblem("empaquetament", pulp.LpMinimize)
-    usat = [pulp.LpVariable(f"usat_{c}", cat="Binary") for c in camions]
-    # Com que tots els camions son iguals, la botiga b nomes pot anar als
-    # camions 0..b: aixo elimina solucions repetides (les mateixes carregues
-    # en camions amb un altre numero) i fa que el solver acabi en segons.
-    assignat = {(b, c): pulp.LpVariable(f"a_{b}_{c}", cat="Binary") for b in range(n) for c in camions if c <= b}
-    prob += pulp.lpSum(usat)
-    for b in range(n):  # cada botiga va exactament en un camio
-        prob += pulp.lpSum(assignat[b, c] for c in camions if c <= b) == 1
-    for c in camions:  # cap camio passa de la capacitat (i nomes si s'usa)
-        prob += pulp.lpSum(q[b] * assignat[b, c] for b in range(n) if c <= b) <= capacitat * usat[c]
-    prob.solve(pulp.PULP_CBC_CMD(msg=0))
-    assert pulp.LpStatus[prob.status] == "Optimal"
-    return int(round(pulp.value(prob.objective)))
+def cota_inferior(total_palets, capacitat=CAPACITAT_VEHICLE):
+    """Cota inferior del nombre de vehicles: el total de palets dividit per
+    la capacitat d'un camio, arrodonit a l'alca. Cap solucio pot fer servir
+    menys vehicles, pero de vegades en calen mes: si moltes botigues demanen
+    mes de 10 palets, dues d'aquestes no caben juntes en un mateix camio."""
+    return math.ceil(total_palets / capacitat)
 
 
 if __name__ == "__main__":
@@ -86,19 +64,19 @@ if __name__ == "__main__":
         # s'arrodoneix a l'alca.
         dem = [math.ceil(q * factor) for q in demandes]
         total = sum(dem)
-        minim = vehicles_minims([q for i, q in enumerate(dem) if i != dep])
-        print(f"Resolent {codi}: demanda x{factor} = {total} palets, minim {minim} vehicles...", flush=True)
+        cota = cota_inferior(total)
+        print(f"Resolent {codi}: demanda x{factor} = {total} palets (cota inferior: {cota} vehicles)...", flush=True)
         opt = resol(noms, dem, matriu, dep, num_vehicles=FLOTA_ESCENARIS)
         trad = ruta_vei_mes_proper(noms, dem, matriu, dep)
         km_o, km_t = km_totals(opt), km_totals(trad)
         files.append([
-            codi, f"+{round((factor - 1) * 100)} %", total, minim,
+            codi, f"+{round((factor - 1) * 100)} %", total, cota,
             len(trad), round(km_t, 2), "si" if len(trad) <= NUM_VEHICLES else "no",
             len(opt), round(km_o, 2), "si" if len(opt) <= NUM_VEHICLES else "no",
             round((km_t - km_o) / km_t * 100, 1),
         ])
 
-    capcalera = ["codi", "increment_demanda", "palets", "vehicles_minims",
+    capcalera = ["codi", "increment_demanda", "palets", "cota_inferior_vehicles",
                  "vehicles_tradicional", "km_tradicional", "tradicional_cap_a_14",
                  "vehicles_optimitzada", "km_optimitzada", "optimitzada_cap_a_14",
                  "estalvi_km_pct"]

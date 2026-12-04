@@ -26,9 +26,7 @@ IMPORTANT sobre com es llegeix aquest fitxer:
     comptes d'aixo, dona una API d'alt nivell (callbacks + "dimensions")
     que el solver tradueix internament a un problema equivalent. Els
     comentaris de cada bloc indiquen a quina part de la formulacio
-    correspon cada crida. Per veure la formulacio implementada de manera
-    LITERAL (amb x_ij i u_i com a variables explicites), vegeu
-    cvrp_validacio.py, que resol el mateix model amb PuLP (MILP exacte).
+    correspon cada crida.
 
 Us:
     python3 cvrp_solver.py
@@ -291,4 +289,4 @@ if __name__ == "__main__":
     desa_resum_csv(rutes, out_resum)
     print(f"Resum (km per vehicle i total) desat a: {out_resum}")
 
-    print("\nFase 3 - tasca 3.6 (cas real) feta. Seguent: 3.6 validacio en subconjunt petit -> Fase 4 (analisi i comparativa).")
+    print("\nFet. Seguent: cvrp_baseline.py, cvrp_analisi.py, cvrp_escenaris.py i cvrp_demanda.py (Fase 4).")

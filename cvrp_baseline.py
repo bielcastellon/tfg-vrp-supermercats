@@ -2,7 +2,7 @@
 Fase 4 - tasca 4.1: Ruta tradicional de referencia (heuristica NO optimitzada)
 ================================================================================
 
-Aquest script NO fa servir OR-Tools ni cap solver matematic (PuLP/CBC).
+Aquest script NO fa servir OR-Tools ni cap altre solver matematic.
 El seu objectiu es simular com es dissenyarien les rutes "a ma", seguint
 nomes un criteri de proximitat geografica immediata, tal com es faria
 tradicionalment sense cap eina d'optimitzacio:
