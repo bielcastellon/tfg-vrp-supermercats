@@ -1,31 +1,30 @@
 """
-Fase 4 - bloc 3: Escenaris alternatius (com de bona es la solucio trobada?)
-============================================================================
+Fase 4: Escenaris alternatius (com de bona es la solucio trobada?)
+==================================================================
 
 Ni OR-Tools ni el vei mes proper garanteixen l'optim. Aquest script
-canvia petites coses de cadascun dels dos metodes i recull en una sola
-taula quants vehicles i quants km dona cada variant, per veure:
+compara la configuracio principal (A0) amb 5 variants. Cada variant
+canvia UNA sola cosa, per poder veure l'efecte de cada canvi:
 
-    Familia A (OR-Tools): si canviant l'estrategia inicial, la
-        metaheuristica o el temps de cerca surt alguna solucio MILLOR
-        que la de la memoria (310,49 km), o si totes van a parar al
-        mateix lloc.
-    Familia B (ruta tradicional): com canvia el resultat "a ma" segons
-        el criteri que se segueixi (vei mes proper flexible o estricte,
-        repartiment per municipis, escombrat per angle).
+    Variants d'OR-Tools (respecte de A0 = arc mes barat + cerca local guiada, 30 s):
+        A1 -> sense metaheuristica: la cerca s'atura al primer optim local
+        A5 -> una altra solucio inicial: insercio mes barata en paral.lel
+        A9 -> mes temps de cerca: 90 s en lloc de 30 s
 
-No hi ha cap model nou: la familia A crida la mateixa funcio `resol` de
-cvrp_solver.py amb altres parametres, i la familia B son regles
-senzilles de construccio de rutes, sense cap solver.
+    Rutes tradicionals (sense cap solver):
+        B0 -> vei mes proper (cvrp_baseline.py): la referencia de la memoria
+        B2 -> per municipis: cada ciutat se serveix per separat, amb vei mes proper
+
+Les variants d'OR-Tools criden la mateixa funcio `resol` de cvrp_solver.py
+amb altres parametres.
 
 Us:
-    python3 cvrp_escenaris.py        (triga uns 4 minuts)
+    python3 cvrp_escenaris.py        (triga uns 3 minuts)
 
 Sortida:
     taula per pantalla + data/escenaris.csv
 """
 import csv
-import math
 import os
 import time
 
@@ -36,36 +35,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SUPERMERCATS = os.path.join(HERE, "data", "supermercats.csv")
 SORTIDA = os.path.join(HERE, "data", "escenaris.csv")
 
-# --- Familia A: configuracions d'OR-Tools ---
+# --- Configuracions d'OR-Tools ---
 # (codi, descripcio, estrategia inicial, metaheuristica, segons de cerca)
-# A0 es exactament la configuracio de la memoria (seccio 3.6): es la
-# referencia contra la qual es compara tota la resta.
+# A0 es la configuracio de la memoria (seccio 3.6) i de l'exemple oficial
+# d'OR-Tools: es la referencia contra la qual es compara tota la resta.
 ESCENARIS_ORTOOLS = [
-    ("A0", "Base de la memoria: arc mes barat + cerca local guiada", "PATH_CHEAPEST_ARC", "GUIDED_LOCAL_SEARCH", 30),
-    ("A1", "Arc mes barat, nomes descens (sense metaheuristica)", "PATH_CHEAPEST_ARC", "GREEDY_DESCENT", 30),
-    ("A2", "Estalvis (Clarke i Wright), nomes descens", "SAVINGS", "GREEDY_DESCENT", 30),
-    ("A3", "Insercio mes barata en paral.lel, nomes descens", "PARALLEL_CHEAPEST_INSERTION", "GREEDY_DESCENT", 30),
-    ("A4", "Estalvis + cerca local guiada", "SAVINGS", "GUIDED_LOCAL_SEARCH", 30),
-    ("A5", "Insercio mes barata + cerca local guiada", "PARALLEL_CHEAPEST_INSERTION", "GUIDED_LOCAL_SEARCH", 30),
-    ("A6", "Arc mes barat + recuita simulada", "PATH_CHEAPEST_ARC", "SIMULATED_ANNEALING", 30),
-    ("A7", "Arc mes barat + cerca tabu", "PATH_CHEAPEST_ARC", "TABU_SEARCH", 30),
-    ("A8", "Com la base pero amb nomes 2 segons de cerca", "PATH_CHEAPEST_ARC", "GUIDED_LOCAL_SEARCH", 2),
-    ("A9", "Com la base pero amb 90 segons de cerca", "PATH_CHEAPEST_ARC", "GUIDED_LOCAL_SEARCH", 90),
+    ("A0", "Principal: arc mes barat + cerca local guiada, 30 s", "PATH_CHEAPEST_ARC", "GUIDED_LOCAL_SEARCH", 30),
+    ("A1", "Sense metaheuristica (nomes descens)", "PATH_CHEAPEST_ARC", "GREEDY_DESCENT", 30),
+    ("A5", "Solucio inicial per insercio mes barata en paral.lel", "PARALLEL_CHEAPEST_INSERTION", "GUIDED_LOCAL_SEARCH", 30),
+    ("A9", "90 segons de cerca", "PATH_CHEAPEST_ARC", "GUIDED_LOCAL_SEARCH", 90),
 ]
 
 # Ordre en que un repartidor "per zones" serviria els municipis (escenari B2).
 ORDRE_MUNICIPIS = ["Terrassa", "Sabadell", "Rubí"]
 
 
-def carrega_ciutats_i_coordenades(noms):
-    """Llegeix de supermercats.csv la ciutat i les coordenades de cada node,
-    en el mateix ordre que `noms` (les fan servir els escenaris B2 i B3)."""
+def carrega_ciutats(noms):
+    """Llegeix de supermercats.csv la ciutat de cada node, en el mateix
+    ordre que `noms` (la fa servir l'escenari B2)."""
     with open(SUPERMERCATS, newline="", encoding="utf-8") as f:
         files = list(csv.DictReader(f))
     assert [r["nom"] for r in files] == noms
-    ciutats = [r["ciutat"] for r in files]
-    coords = [(float(r["lat"]), float(r["lon"])) for r in files]
-    return ciutats, coords
+    return [r["ciutat"] for r in files]
 
 
 def km_ruta(ruta, matriu, dep):
@@ -74,30 +65,20 @@ def km_ruta(ruta, matriu, dep):
     return sum(matriu[a][b] for a, b in zip(seq, seq[1:]))
 
 
-def vei_mes_proper_sobre(botigues, demandes, matriu, dep, capacitat, estricte):
-    """Vei mes proper aplicat nomes al conjunt `botigues`. Retorna una
-    llista de rutes; cada ruta es la llista de botigues en ordre de visita.
-
-    estricte=False -> si la mes propera no hi cap, es busca la seguent
-                      mes propera que si que hi capiga (com cvrp_baseline.py).
-    estricte=True  -> si la mes propera no hi cap, es tanca la ruta i
-                      comenca un vehicle nou, encara que n'hi hagi d'altres
-                      mes llunyanes que si que hi cabrien.
-    """
+def vei_mes_proper_sobre(botigues, demandes, matriu, dep, capacitat):
+    """Vei mes proper aplicat nomes al conjunt `botigues` (el mateix criteri
+    que cvrp_baseline.py): a cada pas va a la botiga pendent mes propera que
+    encara hi cap; quan no n'hi cap cap mes, el camio torna al magatzem.
+    Retorna una llista de rutes; cada ruta es la llista de botigues en ordre."""
     pendents = set(botigues)
     rutes = []
     while pendents:
         actual, carrega, ruta = dep, 0, []
         while pendents:
-            if estricte:
-                seguent = min(sorted(pendents), key=lambda j: matriu[actual][j])
-                if carrega + demandes[seguent] > capacitat:
-                    break
-            else:
-                candidats = [j for j in sorted(pendents) if carrega + demandes[j] <= capacitat]
-                if not candidats:
-                    break
-                seguent = min(candidats, key=lambda j: matriu[actual][j])
+            candidats = [j for j in sorted(pendents) if carrega + demandes[j] <= capacitat]
+            if not candidats:
+                break
+            seguent = min(candidats, key=lambda j: matriu[actual][j])
             ruta.append(seguent)
             carrega += demandes[seguent]
             pendents.discard(seguent)
@@ -112,36 +93,7 @@ def per_municipis(ciutats, demandes, matriu, dep, capacitat):
     rutes = []
     for ciutat in ORDRE_MUNICIPIS:
         botigues = [i for i, c in enumerate(ciutats) if c == ciutat and i != dep]
-        rutes += vei_mes_proper_sobre(botigues, demandes, matriu, dep, capacitat, estricte=False)
-    return rutes
-
-
-def escombrat(coords, demandes, matriu, dep, capacitat):
-    """B3: metode de l'escombrat (sweep). S'ordenen les botigues per
-    l'angle amb que es veuen des del magatzem, com si una agulla de
-    rellotge anes girant, i es van carregant en aquest ordre; quan la
-    seguent no hi cap, es tanca el vehicle. Dins de cada vehicle, l'ordre
-    de visita es el del vei mes proper."""
-    lat0, lon0 = coords[dep]
-
-    def angle(i):
-        lat, lon = coords[i]
-        # cos(lat0) corregeix que un grau de longitud son menys km que un de latitud
-        return math.atan2(lat - lat0, (lon - lon0) * math.cos(math.radians(lat0)))
-
-    ordre = sorted((i for i in range(len(coords)) if i != dep), key=angle)
-    grups, grup, carrega = [], [], 0
-    for i in ordre:
-        if carrega + demandes[i] > capacitat:
-            grups.append(grup)
-            grup, carrega = [], 0
-        grup.append(i)
-        carrega += demandes[i]
-    grups.append(grup)
-
-    rutes = []
-    for g in grups:
-        rutes += vei_mes_proper_sobre(g, demandes, matriu, dep, capacitat, estricte=False)
+        rutes += vei_mes_proper_sobre(botigues, demandes, matriu, dep, capacitat)
     return rutes
 
 
@@ -156,46 +108,39 @@ def comprova(rutes, demandes, dep, capacitat):
 if __name__ == "__main__":
     noms, demandes, matriu, dep = carrega_dades()
     data = create_data_model()  # les mateixes dades, en el format de l'exemple oficial d'OR-Tools
-    ciutats, coords = carrega_ciutats_i_coordenades(noms)
+    ciutats = carrega_ciutats(noms)
     index = {nom: i for i, nom in enumerate(noms)}
     resultats = []  # (familia, codi, descripcio, vehicles, km, segons de calcul)
 
-    # --- Familia A: OR-Tools ---
+    # --- Variants d'OR-Tools ---
     for codi, desc, estrategia, meta, segons in ESCENARIS_ORTOOLS:
         print(f"Resolent {codi} ({desc})...", flush=True)
         t0 = time.time()
         manager, routing, solucio = resol(data, temps_limit_s=segons,
                                           estrategia_inicial=estrategia, metaheuristica=meta)
         sol = extreu_rutes(data, manager, routing, solucio)
-        # `resol` torna cada ruta amb noms; les passem a index per comprovar-les
+        # les rutes porten noms de botiga; les passem a numeros de node per comprovar-les
         rutes = [[index[p[0]] for p in r["parades"][1:-1]] for r in sol]
         comprova(rutes, demandes, dep, CAPACITAT_VEHICLE)
         resultats.append(("OR-Tools", codi, desc, len(sol), sum(r["distancia_km"] for r in sol), time.time() - t0))
 
-    # --- Familia B: ruta tradicional ---
+    # --- Rutes tradicionals ---
     base = ruta_vei_mes_proper(noms, demandes, matriu, dep)  # la de cvrp_baseline.py, tal qual
-    totes = [i for i in range(len(noms)) if i != dep]
-    variants = [
-        ("B0", "Base: vei mes proper flexible (cvrp_baseline.py)", None),
-        ("B1", "Vei mes proper estricte", vei_mes_proper_sobre(totes, demandes, matriu, dep, CAPACITAT_VEHICLE, estricte=True)),
-        ("B2", "Per municipis + vei mes proper", per_municipis(ciutats, demandes, matriu, dep, CAPACITAT_VEHICLE)),
-        ("B3", "Escombrat per angle des del magatzem", escombrat(coords, demandes, matriu, dep, CAPACITAT_VEHICLE)),
-    ]
-    for codi, desc, rutes in variants:
-        if rutes is None:
-            resultats.append(("Tradicional", codi, desc, len(base), sum(r["distancia_km"] for r in base), 0.0))
-        else:
-            comprova(rutes, demandes, dep, CAPACITAT_VEHICLE)
-            resultats.append(("Tradicional", codi, desc, len(rutes), sum(km_ruta(r, matriu, dep) for r in rutes), 0.0))
+    resultats.append(("Tradicional", "B0", "Vei mes proper (referencia, cvrp_baseline.py)",
+                      len(base), sum(r["distancia_km"] for r in base), 0.0))
+    municipis = per_municipis(ciutats, demandes, matriu, dep, CAPACITAT_VEHICLE)
+    comprova(municipis, demandes, dep, CAPACITAT_VEHICLE)
+    resultats.append(("Tradicional", "B2", "Per municipis + vei mes proper",
+                      len(municipis), sum(km_ruta(r, matriu, dep) for r in municipis), 0.0))
 
     # --- Taula i CSV: tot es compara amb A0, la solucio de la memoria ---
     km_ref = resultats[0][4]
-    print(f"\n{'Codi':<5}{'Escenari':<58}{'Vehicles':>9}{'Km':>10}{'vs A0':>9}")
+    print(f"\n{'Codi':<5}{'Escenari':<55}{'Vehicles':>9}{'Km':>10}{'vs A0':>9}")
     with open(SORTIDA, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["familia", "codi", "escenari", "vehicles", "km", "diferencia_vs_A0_pct", "segons_calcul"])
         for familia, codi, desc, vehicles, km, segons in resultats:
             dif = (km - km_ref) / km_ref * 100
-            print(f"{codi:<5}{desc:<58}{vehicles:>9}{km:>10.2f}{dif:>+8.1f}%")
+            print(f"{codi:<5}{desc:<55}{vehicles:>9}{km:>10.2f}{dif:>+8.1f}%")
             w.writerow([familia, codi, desc, vehicles, round(km, 2), round(dif, 1), round(segons, 1)])
     print(f"\nTaula desada a: {SORTIDA}")

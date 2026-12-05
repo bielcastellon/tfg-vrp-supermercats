@@ -1,15 +1,7 @@
 familia,codi,escenari,vehicles,km,diferencia_vs_A0_pct,segons_calcul
-OR-Tools,A0,Base de la memoria: arc mes barat + cerca local guiada,11,310.49,0.0,30.0
-OR-Tools,A1,"Arc mes barat, nomes descens (sense metaheuristica)",12,321.25,3.5,0.0
-OR-Tools,A2,"Estalvis (Clarke i Wright), nomes descens",12,320.85,3.3,0.0
-OR-Tools,A3,"Insercio mes barata en paral.lel, nomes descens",11,314.19,1.2,0.0
-OR-Tools,A4,Estalvis + cerca local guiada,11,310.49,0.0,30.0
-OR-Tools,A5,Insercio mes barata + cerca local guiada,11,310.48,-0.0,30.0
-OR-Tools,A6,Arc mes barat + recuita simulada,11,310.49,0.0,30.0
-OR-Tools,A7,Arc mes barat + cerca tabu,12,320.29,3.2,0.2
-OR-Tools,A8,Com la base pero amb nomes 2 segons de cerca,11,310.49,0.0,2.0
-OR-Tools,A9,Com la base pero amb 90 segons de cerca,11,310.49,0.0,90.0
-Tradicional,B0,Base: vei mes proper flexible (cvrp_baseline.py),13,414.48,33.5,0.0
-Tradicional,B1,Vei mes proper estricte,14,377.71,21.6,0.0
+OR-Tools,A0,"Principal: arc mes barat + cerca local guiada, 30 s",11,310.49,0.0,30.0
+OR-Tools,A1,Sense metaheuristica (nomes descens),12,321.25,3.5,0.0
+OR-Tools,A5,Solucio inicial per insercio mes barata en paral.lel,11,310.48,-0.0,30.0
+OR-Tools,A9,90 segons de cerca,11,310.49,0.0,90.0
+Tradicional,B0,"Vei mes proper (referencia, cvrp_baseline.py)",13,414.48,33.5,0.0
 Tradicional,B2,Per municipis + vei mes proper,14,362.77,16.8,0.0
-Tradicional,B3,Escombrat per angle des del magatzem,14,387.88,24.9,0.0
