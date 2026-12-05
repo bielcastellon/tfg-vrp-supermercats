@@ -33,8 +33,8 @@ import csv
 import math
 import os
 
-from cvrp_solver import carrega_dades, resol, CAPACITAT_VEHICLE, NUM_VEHICLES
-from cvrp_baseline import ruta_vei_mes_proper
+from cvrp_solver import create_data_model, resol, extreu_rutes, CAPACITAT_VEHICLE, NUM_VEHICLES
+from cvrp_baseline import carrega_dades, ruta_vei_mes_proper
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SORTIDA = os.path.join(HERE, "data", "escenaris_demanda.csv")
@@ -66,7 +66,13 @@ if __name__ == "__main__":
         total = sum(dem)
         cota = cota_inferior(total)
         print(f"Resolent {codi}: demanda x{factor} = {total} palets (cota inferior: {cota} vehicles)...", flush=True)
-        opt = resol(noms, dem, matriu, dep, num_vehicles=FLOTA_ESCENARIS)
+        # Les dades de l'exemple oficial, amb la demanda i la flota de l'escenari.
+        data = create_data_model()
+        data["demands"] = dem
+        data["num_vehicles"] = FLOTA_ESCENARIS
+        data["vehicle_capacities"] = [CAPACITAT_VEHICLE] * FLOTA_ESCENARIS
+        manager, routing, solucio = resol(data)
+        opt = extreu_rutes(data, manager, routing, solucio)
         trad = ruta_vei_mes_proper(noms, dem, matriu, dep)
         km_o, km_t = km_totals(opt), km_totals(trad)
         files.append([

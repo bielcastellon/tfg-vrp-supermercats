@@ -29,8 +29,8 @@ import math
 import os
 import time
 
-from cvrp_solver import carrega_dades, resol, CAPACITAT_VEHICLE
-from cvrp_baseline import ruta_vei_mes_proper
+from cvrp_solver import create_data_model, resol, extreu_rutes, CAPACITAT_VEHICLE
+from cvrp_baseline import carrega_dades, ruta_vei_mes_proper
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUPERMERCATS = os.path.join(HERE, "data", "supermercats.csv")
@@ -155,6 +155,7 @@ def comprova(rutes, demandes, dep, capacitat):
 
 if __name__ == "__main__":
     noms, demandes, matriu, dep = carrega_dades()
+    data = create_data_model()  # les mateixes dades, en el format de l'exemple oficial d'OR-Tools
     ciutats, coords = carrega_ciutats_i_coordenades(noms)
     index = {nom: i for i, nom in enumerate(noms)}
     resultats = []  # (familia, codi, descripcio, vehicles, km, segons de calcul)
@@ -163,8 +164,9 @@ if __name__ == "__main__":
     for codi, desc, estrategia, meta, segons in ESCENARIS_ORTOOLS:
         print(f"Resolent {codi} ({desc})...", flush=True)
         t0 = time.time()
-        sol = resol(noms, demandes, matriu, dep, temps_limit_s=segons,
-                    estrategia_inicial=estrategia, metaheuristica=meta)
+        manager, routing, solucio = resol(data, temps_limit_s=segons,
+                                          estrategia_inicial=estrategia, metaheuristica=meta)
+        sol = extreu_rutes(data, manager, routing, solucio)
         # `resol` torna cada ruta amb noms; les passem a index per comprovar-les
         rutes = [[index[p[0]] for p in r["parades"][1:-1]] for r in sol]
         comprova(rutes, demandes, dep, CAPACITAT_VEHICLE)

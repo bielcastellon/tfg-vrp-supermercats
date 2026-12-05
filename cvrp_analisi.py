@@ -29,7 +29,7 @@ import csv
 import os
 import sys
 
-from cvrp_solver import carrega_dades
+from cvrp_baseline import carrega_dades
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPS_MIN = os.path.join(HERE, "data", "matriu_temps_min.csv")
