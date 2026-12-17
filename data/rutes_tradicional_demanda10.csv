@@ -1,0 +1,54 @@
+vehicle,ordre,botiga,demanda_palets,carrega_acumulada
+1,0,Magatzem Central Vallès Distribució,0,0
+1,1,Mercadona Rubió i Ors,9,9
+1,2,Mercadona Blasco de Garay,9,18
+1,3,Magatzem Central Vallès Distribució,0,18
+2,0,Magatzem Central Vallès Distribució,0,0
+2,1,Bonpreu Brutau,13,13
+2,2,Condis Les Valls,7,20
+2,3,Magatzem Central Vallès Distribució,0,20
+3,0,Magatzem Central Vallès Distribució,0,0
+3,1,Mercadona Viladomat,10,10
+3,2,Esclat Margenat,9,19
+3,3,Magatzem Central Vallès Distribució,0,19
+4,0,Magatzem Central Vallès Distribució,0,0
+4,1,Lidl Can Feu,11,11
+4,2,Caprabo Av Barcelona,6,17
+4,3,Magatzem Central Vallès Distribució,0,17
+5,0,Magatzem Central Vallès Distribució,0,0
+5,1,Mercadona Ronda Europa,13,13
+5,2,Caprabo Hispanitat,7,20
+5,3,Magatzem Central Vallès Distribució,0,20
+6,0,Magatzem Central Vallès Distribució,0,0
+6,1,Mercadona Àger,13,13
+6,2,Caprabo Francisco Vitoria,7,20
+6,3,Magatzem Central Vallès Distribució,0,20
+7,0,Magatzem Central Vallès Distribució,0,0
+7,1,Mercadona Av Jacquard,9,9
+7,2,Mercadona Ctra Montcada,10,19
+7,3,Magatzem Central Vallès Distribució,0,19
+8,0,Magatzem Central Vallès Distribució,0,0
+8,1,Mercadona Solsona,13,13
+8,2,Magatzem Central Vallès Distribució,0,13
+9,0,Magatzem Central Vallès Distribució,0,0
+9,1,Mercadona Rambla Ègara,13,13
+9,2,Magatzem Central Vallès Distribució,0,13
+10,0,Magatzem Central Vallès Distribució,0,0
+10,1,Caprabo Ctra Olesa,13,13
+10,2,Magatzem Central Vallès Distribució,0,13
+11,0,Magatzem Central Vallès Distribució,0,0
+11,1,Mercadona Calderón de la Barca,11,11
+11,2,Mercadona Basses,9,20
+11,3,Magatzem Central Vallès Distribució,0,20
+12,0,Magatzem Central Vallès Distribució,0,0
+12,1,Bonpreu Molins de Rei,13,13
+12,2,Magatzem Central Vallès Distribució,0,13
+13,0,Magatzem Central Vallès Distribució,0,0
+13,1,Caprabo Colom,8,8
+13,2,Magatzem Central Vallès Distribució,0,8
+14,0,Magatzem Central Vallès Distribució,0,0
+14,1,Mercadona Francesc Rovira,14,14
+14,2,Magatzem Central Vallès Distribució,0,14
+15,0,Magatzem Central Vallès Distribució,0,0
+15,1,Mercadona Monturiol,14,14
+15,2,Magatzem Central Vallès Distribució,0,14

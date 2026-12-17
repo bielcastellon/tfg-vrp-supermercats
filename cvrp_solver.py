@@ -22,13 +22,20 @@ Els canvis respecte de l'exemple oficial estan marcats amb [AFEGIT] al codi:
     e) Temps de cerca de 30 s (l'exemple en fa servir 1 s, pero el cas es mes gran).
     f) Les rutes es desen en CSV per poder-les analitzar i dibuixar despres.
     g) El cos de main() de l'exemple oficial s'ha posat dins de la funcio
-       resol(), perque cvrp_escenaris.py i cvrp_demanda.py la puguin reutilitzar.
+       resol(), perque cvrp_escenaris.py la pugui reutilitzar.
+    h) Es pot augmentar la demanda de totes les botigues (Capitol 4.5)
+       indicant el percentatge en executar el programa. Tot el codi es el
+       mateix: l'unic que canvia es el nombre de palets de cada botiga.
 
 Us:
-    python3 cvrp_solver.py
+    python3 cvrp_solver.py         cas base (demanda de supermercats.csv)
+    python3 cvrp_solver.py 10      demanda +10 %
+    python3 cvrp_solver.py 20      demanda +20 %
 """
 import csv
+import math
 import os
+import sys
 
 from ortools.constraint_solver import routing_enums_pb2
 from ortools.constraint_solver import pywrapcp
@@ -41,6 +48,20 @@ MAGATZEM = "Magatzem Central Vallès Distribució"
 CAPACITAT_VEHICLE = 20           # palets per camio (Q de la formulacio)
 NUM_VEHICLES = 14                # flota disponible (|K| de la formulacio)
 COST_FIX_PER_VEHICLE = 100_000   # [AFEGIT] F de la formulacio, en metres (= 100 km)
+
+# [AFEGIT] Flota que es deixa al solver quan la demanda augmenta. Amb +20 %
+# calen 16 vehicles (no hi caben en 14), i amb +10 % OR-Tools no troba cap
+# solucio inicial amb la flota justa (14 de 14). Com que el cost fix fa que
+# nomes es facin servir els vehicles necessaris, deixar-ne 20 no canvia res
+# mes: al final es comprova si la solucio cap dins la flota real de 14.
+FLOTA_DEMANDA_AUGMENTADA = 20
+
+
+def augmenta_demanda(demandes, percentatge):
+    """[AFEGIT] Augmenta la demanda de cada botiga un `percentatge` i
+    arrodoneix a l'alca, perque no es poden servir mitjos palets
+    (per exemple, 9 palets +10 % = 9,9 -> 10). El magatzem es queda a 0."""
+    return [math.ceil(q * (100 + percentatge) / 100) for q in demandes]
 
 
 def create_data_model():
@@ -175,7 +196,7 @@ def extreu_rutes(data, manager, routing, solution):
     return rutes
 
 
-def print_solution(rutes):
+def print_solution(data, rutes):
     """Mostra la solucio per pantalla (com print_solution() de l'exemple
     oficial): cada ruta amb la carrega acumulada a cada parada."""
     total_distance = 0
@@ -191,7 +212,7 @@ def print_solution(rutes):
         print(plan_output)
         total_distance += r["distancia_km"]
         total_load += r["carrega_total"]
-    print(f"Vehicles utilitzats: {len(rutes)} de {NUM_VEHICLES} disponibles")
+    print(f"Vehicles utilitzats: {len(rutes)} de {data['num_vehicles']} disponibles")
     print(f"Distancia total de totes les rutes: {total_distance:.2f} km")
     print(f"Carrega total de totes les rutes: {total_load} palets")
 
@@ -223,8 +244,20 @@ def desa_resum_csv(rutes, path):
 
 def main():
     """Resol el CVRP del cas real."""
+    # [AFEGIT] Percentatge d'augment de la demanda: 0 si no s'indica res.
+    increment = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+
     # Crea les dades del problema.
     data = create_data_model()
+
+    # [AFEGIT] Si s'ha demanat, augmenta la demanda i deixa la flota de 20.
+    if increment > 0:
+        data["demands"] = augmenta_demanda(data["demands"], increment)
+        data["num_vehicles"] = FLOTA_DEMANDA_AUGMENTADA
+        data["vehicle_capacities"] = [CAPACITAT_VEHICLE] * FLOTA_DEMANDA_AUGMENTADA
+    total = sum(data["demands"])
+    print(f"Demanda: +{increment} % -> {total} palets "
+          f"(minim teoric: {math.ceil(total / CAPACITAT_VEHICLE)} vehicles)\n")
 
     # Construeix el model i el resol.
     manager, routing, solution = resol(data)
@@ -232,10 +265,15 @@ def main():
     # Mostra la solucio per pantalla i la desa.
     if solution:
         rutes = extreu_rutes(data, manager, routing, solution)
-        print_solution(rutes)
-        desa_csv(rutes, os.path.join(HERE, "data", "rutes_cvrp.csv"))
-        desa_resum_csv(rutes, os.path.join(HERE, "data", "rutes_cvrp_resum.csv"))
-        print("\nRutes desades a data/rutes_cvrp.csv i data/rutes_cvrp_resum.csv")
+        print_solution(data, rutes)
+        if len(rutes) > NUM_VEHICLES:
+            print(f"ATENCIO: calen mes vehicles que la flota real de {NUM_VEHICLES}.")
+        # [AFEGIT] Amb la demanda augmentada, els CSV porten un nom diferent
+        # (p. ex. rutes_cvrp_demanda10.csv) i no se sobreescriu el cas base.
+        sufix = f"_demanda{increment}" if increment > 0 else ""
+        desa_csv(rutes, os.path.join(HERE, "data", f"rutes_cvrp{sufix}.csv"))
+        desa_resum_csv(rutes, os.path.join(HERE, "data", f"rutes_cvrp{sufix}_resum.csv"))
+        print(f"\nRutes desades a data/rutes_cvrp{sufix}.csv i data/rutes_cvrp{sufix}_resum.csv")
     else:
         print("No s'ha trobat cap solucio (revisa la capacitat i la flota).")
 

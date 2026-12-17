@@ -15,8 +15,6 @@ tradicionalment sense cap eina d'optimitzacio:
        es mira la seguent mes propera que SI que hi capiga. Nomes
        quan no hi cap cap de les botigues pendents es tanca la ruta
        (el camio torna al magatzem) i s'inicia un vehicle nou.
-       (La variant "estricta", que tanca la ruta tan bon punt la mes
-       propera no hi cap, es compara a cvrp_escenaris.py.)
     4. Es repeteix fins que totes les botigues han estat servides.
 
 Aquesta heuristica "greedy" (sense backtracking, sense comparar rutes
@@ -32,8 +30,14 @@ vehicles i despres la distancia total mitjancant un solver), aqui no es
 minimitza res: cada vehicle simplement s'omple seguint el vei mes proper
 fins que no hi cap cap botiga mes, sense considerar si una combinacio
 diferent de botigues reduiria el nombre total de vehicles o els km.
+
+Us:
+    python3 cvrp_baseline.py       cas base (demanda de supermercats.csv)
+    python3 cvrp_baseline.py 10    demanda +10 %  (el mateix codi; nomes
+    python3 cvrp_baseline.py 20    demanda +20 %   canvia la demanda)
 """
 import csv
+import math
 import os
 import sys
 
@@ -50,9 +54,9 @@ CAPACITAT_VEHICLE = 20   # palets per vehicle
 def carrega_dades():
     """Llegeix supermercats.csv i matriu_distancies_km.csv.
 
-    Retorna (noms, demandes, matriu, idx_magatzem) -- mateix format que
-    cvrp_solver.carrega_dades(), per poder comparar directament els
-    resultats de les dues heuristiques/models sobre les mateixes dades.
+    Retorna (noms, demandes, matriu, idx_magatzem). Les mateixes dades que
+    llegeix create_data_model() de cvrp_solver.py, per poder comparar
+    directament els dos metodes.
     """
     with open(SUPERMERCATS, newline="", encoding="utf-8") as f:
         files = list(csv.DictReader(f))
@@ -68,6 +72,13 @@ def carrega_dades():
 
     idx_magatzem = noms.index("Magatzem Central Vallès Distribució")
     return noms, demandes, matriu, idx_magatzem
+
+
+def augmenta_demanda(demandes, percentatge):
+    """Augmenta la demanda de cada botiga un `percentatge` i arrodoneix a
+    l'alca (no es poden servir mitjos palets). Es la mateixa funcio que a
+    cvrp_solver.py, perque les dues rutes es comparin amb la mateixa demanda."""
+    return [math.ceil(q * (100 + percentatge) / 100) for q in demandes]
 
 
 def ruta_vei_mes_proper(noms, demandes, matriu, idx_magatzem, capacitat=CAPACITAT_VEHICLE):
@@ -186,16 +197,25 @@ def desa_resum_csv(rutes, path):
 
 
 if __name__ == "__main__":
+    # Percentatge d'augment de la demanda: 0 si no s'indica res.
+    increment = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+
     noms, demandes, matriu, idx_magatzem = carrega_dades()
+    if increment > 0:
+        demandes = augmenta_demanda(demandes, increment)
+    print(f"Demanda: +{increment} % -> {sum(demandes)} palets")
     rutes = ruta_vei_mes_proper(noms, demandes, matriu, idx_magatzem)
     total_km, total_carrega = resum(rutes)
 
-    out = os.path.join(HERE, "data", "rutes_tradicional.csv")
+    # Amb la demanda augmentada, els CSV porten un nom diferent
+    # (p. ex. rutes_tradicional_demanda10.csv) i no se sobreescriu el cas base.
+    sufix = f"_demanda{increment}" if increment > 0 else ""
+    out = os.path.join(HERE, "data", f"rutes_tradicional{sufix}.csv")
     desa_csv(rutes, out)
     print(f"Rutes desades a: {out}")
 
     # Resum per vehicle (km i carrega) en un CSV apart, pel mateix motiu
     # que a cvrp_solver.py: els km nomes es veien a la terminal.
-    out_resum = os.path.join(HERE, "data", "rutes_tradicional_resum.csv")
+    out_resum = os.path.join(HERE, "data", f"rutes_tradicional{sufix}_resum.csv")
     desa_resum_csv(rutes, out_resum)
     print(f"Resum (km per vehicle i total) desat a: {out_resum}")

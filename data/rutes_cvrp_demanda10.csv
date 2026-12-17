@@ -1,0 +1,52 @@
+vehicle,ordre_parada,botiga,demanda_palets,carrega_acumulada_palets
+1,0,Magatzem Central Vallès Distribució,0,0
+1,1,Caprabo Av Barcelona,6,6
+1,2,Mercadona Monturiol,14,20
+1,3,Magatzem Central Vallès Distribució,0,20
+2,0,Magatzem Central Vallès Distribució,0,0
+2,1,Mercadona Francesc Rovira,14,14
+2,2,Magatzem Central Vallès Distribució,0,14
+3,0,Magatzem Central Vallès Distribució,0,0
+3,1,Bonpreu Molins de Rei,13,13
+3,2,Magatzem Central Vallès Distribució,0,13
+4,0,Magatzem Central Vallès Distribució,0,0
+4,1,Mercadona Calderón de la Barca,11,11
+4,2,Mercadona Basses,9,20
+4,3,Magatzem Central Vallès Distribució,0,20
+5,0,Magatzem Central Vallès Distribució,0,0
+5,1,Caprabo Ctra Olesa,13,13
+5,2,Caprabo Francisco Vitoria,7,20
+5,3,Magatzem Central Vallès Distribució,0,20
+6,0,Magatzem Central Vallès Distribució,0,0
+6,1,Mercadona Rambla Ègara,13,13
+6,2,Caprabo Hispanitat,7,20
+6,3,Magatzem Central Vallès Distribució,0,20
+7,0,Magatzem Central Vallès Distribució,0,0
+7,1,Mercadona Solsona,13,13
+7,2,Magatzem Central Vallès Distribució,0,13
+8,0,Magatzem Central Vallès Distribució,0,0
+8,1,Mercadona Av Jacquard,9,9
+8,2,Mercadona Ctra Montcada,10,19
+8,3,Magatzem Central Vallès Distribució,0,19
+9,0,Magatzem Central Vallès Distribució,0,0
+9,1,Condis Les Valls,7,7
+9,2,Mercadona Àger,13,20
+9,3,Magatzem Central Vallès Distribució,0,20
+10,0,Magatzem Central Vallès Distribució,0,0
+10,1,Mercadona Ronda Europa,13,13
+10,2,Magatzem Central Vallès Distribució,0,13
+11,0,Magatzem Central Vallès Distribució,0,0
+11,1,Esclat Margenat,9,9
+11,2,Mercadona Viladomat,10,19
+11,3,Magatzem Central Vallès Distribució,0,19
+12,0,Magatzem Central Vallès Distribució,0,0
+12,1,Mercadona Blasco de Garay,9,9
+12,2,Mercadona Rubió i Ors,9,18
+12,3,Magatzem Central Vallès Distribució,0,18
+13,0,Magatzem Central Vallès Distribució,0,0
+13,1,Bonpreu Brutau,13,13
+13,2,Magatzem Central Vallès Distribució,0,13
+14,0,Magatzem Central Vallès Distribució,0,0
+14,1,Caprabo Colom,8,8
+14,2,Lidl Can Feu,11,19
+14,3,Magatzem Central Vallès Distribució,0,19
